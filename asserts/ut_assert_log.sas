@@ -2,7 +2,7 @@
 /*
     To be used to assert a log message is expected
     Note: this function searches for SAS log for a specific message
-    description:        description to explain why a message in the log is expected
+    description:        description to explain the purpose of this test
     log_type:           type of log message (ERROR, WARNING, NOTE...)
     log_msg:            expected text in the log
     expected_result:    either PASS or FAIL

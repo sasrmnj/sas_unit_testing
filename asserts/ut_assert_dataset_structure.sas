@@ -1,9 +1,10 @@
 %macro ut_assert_dataset_structure(description=, ds_01=, ds_02=, expected_result=PASS);
 /*
     To be used to assert dataset structures are the same
-    description:        description to explain why ds_01 structure should be equal to ds_02 structure
+    description:        description to explain the purpose of this test
     ds_01:              name of the first dataset
     ds_02:              name of the second dataset
+    expected_result:    either PASS or FAIL
 */
     *-- Exit if framework state is erroneous --*;
     %if &ut_state. %then %do;

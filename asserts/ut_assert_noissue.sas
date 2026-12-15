@@ -1,7 +1,7 @@
 %macro ut_assert_noissue(description=, expected_result=PASS);
 /*
     To be used to assert an issue is not expected (i.e. no error, no warning)
-    description:        description to explain why an issue is not expected
+    description:        description to explain the purpose of this test
     expected_result:    either PASS or FAIL
 */
     *-- Exit if framework state is erroneous --*;

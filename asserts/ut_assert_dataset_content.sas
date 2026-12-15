@@ -1,9 +1,10 @@
 %macro ut_assert_dataset_content(description=, ds_01=, ds_02=, bmask=1111111100000000, expected_result=PASS);
 /*
     To be used to assert dataset contents are equals
-    description:        description to explain why ds_01 content should be equal to ds_02 content
+    description:        description to explain the purpose of this test
     ds_01:              name of the first dataset
     ds_02:              name of the second dataset
+    expected_result:    either PASS or FAIL
 */
     *-- Exit if framework state is erroneous --*;
     %if &ut_state. %then %do;
@@ -46,7 +47,7 @@
     *-- Use sysinfo and bmask to identify if any relevant bit is active --*;
     %local rec;
     %let res = %sysfunc(band(&sysinfo., &nmask.));
-    
+
     %if &res. = 0  %then %do;
         %let ut_tst_res = PASS;
         %let ut_tst_det = Datasets &ds_01. and &ds_02. have the same content;

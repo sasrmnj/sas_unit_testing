@@ -3,7 +3,7 @@
     To be used to assert an error is expected
     Note: this function searches for the current error message
     If you search for a specific error that could have occured earlier, you might have to use ut_assert_log
-    description:        description to explain why an error is expected
+    description:        description to explain the purpose of this test
     error_msg:          error message expected either in the SAS log or in the system
     expected_result:    either PASS or FAIL
 */
@@ -37,7 +37,7 @@
 	%else %do;
 		*-- Search for error in the SAS log --*;
         %ut_search_log(log_type=error, log_msg=, res_var=ut_search_log);
-        
+
 		%if &ut_search_log. = TRUE %then %do;
             %let ut_tst_res = PASS;
             %let ut_tst_det = Error found in the SAS log;

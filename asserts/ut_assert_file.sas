@@ -1,7 +1,7 @@
 %macro ut_assert_file(description=, filepath=, expected_result=PASS);
 /*
     To be used to assert a file is expected
-    description:        description to explain why a file is expected
+    description:        description to explain the purpose of this test
     filepath:           the expected file full path
     expected_result:    either PASS or FAIL
 */

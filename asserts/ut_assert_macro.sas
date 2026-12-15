@@ -1,7 +1,7 @@
 %macro ut_assert_macro(description=, stmt=, expected_result=PASS);
 /*
     To be used to assert some macro code is valid
-    description:        description to explain why a macro statement should be valid (or not)
+    description:        description to explain the purpose of this test
     stmt:               macro statement to evaluate
     expected_result:    either PASS or FAIL
 */

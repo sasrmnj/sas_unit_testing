@@ -1,7 +1,7 @@
 %macro ut_assert_nowarning(description=, expected_result=PASS);
 /*
     To be used to assert a warning is not expected
-    description:        description to explain why a warningis not expected
+    description:        description to explain the purpose of this test
     expected_result:    either PASS or FAIL
 */
     *-- Exit if framework state is erroneous --*;

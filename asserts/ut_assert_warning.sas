@@ -3,7 +3,7 @@
     To be used to assert a warning is expected
     Note: this function searches for the current warning message
     If you search for a specific warning that could have occured earlier, you might have to use ut_assert_log
-    description:        description to explain why a warning is expected
+    description:        description to explain the purpose of this test
     warning_msg:        warning message expected either in the SAS log or in the system
     expected_result:    either PASS or FAIL
 */
@@ -21,7 +21,7 @@
     %if %sysevalf(%superq(warning_msg) ne, boolean) %then %do;
         *-- Remove the leading "WARNING:" tag from the warning message if any --*;
         %let warning_msg = %sysfunc(prxchange(s/^WARNING:\s*(.*)$/$1/oi, -1, %nrbquote(&warning_msg.)));
-    
+
         *-- Search for the warning message in the SAS log --*;
         %ut_search_log(log_type=warning, log_msg=%nrbquote(&warning_msg.), res_var=ut_search_log);
 
